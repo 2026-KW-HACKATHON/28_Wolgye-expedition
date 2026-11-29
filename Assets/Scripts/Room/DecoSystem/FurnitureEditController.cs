@@ -31,6 +31,11 @@ public class FurnitureEditController : MonoBehaviour
     [Header("Core")]
     [SerializeField] private GridManager grid;
     [SerializeField] private Camera cam;
+    [Tooltip("모든 가구/소품 목록. 비워두면 Resources/ScriptableObject/FurnitureCatalog를 자동으로 불러온다.\n" +
+             "보유 여부는 furniture_data.json(상점 구매 기록)으로 판단한다.")]
+    [SerializeField] private FurnitureCatalog catalog;
+
+    [Tooltip("(예전 테스트용 목록) 카탈로그에 없는 가구만 보조로 더해진다. 비워둬도 된다.")]
     [SerializeField] private FurnitureData[] furnitureList;
 
     [Header("Preview")]
@@ -55,8 +60,12 @@ public class FurnitureEditController : MonoBehaviour
     [SerializeField] private GameObject placementUI;
     [Tooltip("가구 선택 버튼 프리팹 (Button + 자식 TextMeshProUGUI, 아이콘 Image는 자식 이름 \"Icon\")")]
     [SerializeField] private Button furnitureButtonPrefab;
-    [Tooltip("가구 선택 버튼들이 생성될 부모")]
+    [Tooltip("가구(Kind = Furniture) 선택 버튼들이 생성될 부모 (꾸미기 화면의 '가구' 탭)")]
     [SerializeField] private Transform furnitureButtonParent;
+    [Tooltip("소품(Kind = Prop) 선택 버튼들이 생성될 부모. 비워두면 RoomDecoTabUI의 '소품' 탭 Content를 쓴다.")]
+    [SerializeField] private Transform propButtonParent;
+    [Tooltip("비워두면 씬에서 자동으로 찾는다. (소품 탭 Content를 얻는 데 사용)")]
+    [SerializeField] private RoomDecoTabUI decoTabUI;
     [Tooltip("가구 편집 상태를 종료하는 버튼")]
     [SerializeField] private Button editCompleteButton;
 
@@ -107,9 +116,13 @@ public class FurnitureEditController : MonoBehaviour
         if (cam == null) cam = Camera.main;
         if (gridBorder == null && grid != null) gridBorder = grid.GetComponent<GridBorderRenderer>();
 
+        furnitureList = BuildFurnitureList();
         ReadOwnFurnitureJson();
         CreateFurnitureButtons();
         LoadPlacedFurnitureJson();
+
+        // 같은 씬에서 구매가 일어나도(상점이 방에서도 열리는 경우) 바로 목록에 반영한다.
+        FurnitureInventory.InventoryChanged += OnFurnitureInventoryChanged;
 
         if (checkButton != null) checkButton.onClick.AddListener(OnCheck);
         if (storeButton != null) storeButton.onClick.AddListener(OnStore);
@@ -135,6 +148,8 @@ public class FurnitureEditController : MonoBehaviour
 
     private void OnDestroy()
     {
+        FurnitureInventory.InventoryChanged -= OnFurnitureInventoryChanged;
+
         if (moveButton != null)
         {
             moveButton.Pressed -= OnMovePressed;
@@ -502,7 +517,14 @@ public class FurnitureEditController : MonoBehaviour
 
     private void CreateFurnitureButtons()
     {
+        // 다시 만드는 경우(구매로 보유 목록이 바뀜) 기존 버튼부터 정리
+        foreach (Button old in furnitureButtons.Values)
+            if (old != null) Destroy(old.gameObject);
+        furnitureButtons.Clear();
+
         if (furnitureButtonPrefab == null || furnitureButtonParent == null || furnitureList == null) return;
+
+        Transform propParent = ResolvePropButtonParent();
 
         for (int i = 0; i < furnitureList.Length; i++)
         {
@@ -510,7 +532,8 @@ public class FurnitureEditController : MonoBehaviour
             if (data == null || GetOwnedCount(data) <= 0) continue;
 
             int index = i;
-            Button button = Instantiate(furnitureButtonPrefab, furnitureButtonParent);
+            Transform parent = data.Kind == FurnitureKind.Prop ? propParent : furnitureButtonParent;
+            Button button = Instantiate(furnitureButtonPrefab, parent);
 
             TextMeshProUGUI label = button.GetComponentInChildren<TextMeshProUGUI>();
             if (label != null) label.text = data.DisplayName;
@@ -524,6 +547,25 @@ public class FurnitureEditController : MonoBehaviour
         }
 
         RefreshFurnitureButtons();
+    }
+
+    // 소품 버튼을 놓을 부모: 직접 지정 > 꾸미기 화면의 소품 탭 Content > (없으면) 가구 탭과 같은 곳
+    private Transform ResolvePropButtonParent()
+    {
+        if (propButtonParent != null) return propButtonParent;
+
+        if (decoTabUI == null)
+            decoTabUI = FindFirstObjectByType<RoomDecoTabUI>(FindObjectsInactive.Include); // 꾸미기 화면은 처음에 꺼져 있다
+
+        RectTransform content = decoTabUI != null ? decoTabUI.GetContent(DecoTab.Props) : null;
+        if (content != null && content != furnitureButtonParent)
+        {
+            propButtonParent = content;
+            return propButtonParent;
+        }
+
+        Debug.LogWarning("[FurnitureEditController] 소품 탭 Content를 찾지 못해 소품도 가구 탭에 표시합니다.", this);
+        return furnitureButtonParent;
     }
 
     // 보관함에 남은 수량이 있는 가구의 버튼만 보이게 한다.
@@ -566,40 +608,62 @@ public class FurnitureEditController : MonoBehaviour
     //  저장 / 불러오기 (PlacementController와 같은 파일 형식)
     // ════════════════════════════════════════════
 
+    // 카탈로그(전체 가구) + 인스펙터 보조 목록을 합쳐 id 중복 없이 만든다.
+    private FurnitureData[] BuildFurnitureList()
+    {
+        if (catalog == null) catalog = Resources.Load<FurnitureCatalog>(FurnitureCatalog.ResourcesPath);
+        if (catalog == null)
+            Debug.LogWarning($"[FurnitureEditController] FurnitureCatalog를 찾지 못했습니다 (Resources/{FurnitureCatalog.ResourcesPath}). " +
+                             "인스펙터의 furnitureList만 사용합니다.", this);
+
+        List<FurnitureData> result = new List<FurnitureData>();
+        HashSet<string> ids = new HashSet<string>();
+
+        void AddRange(IEnumerable<FurnitureData> source)
+        {
+            if (source == null) return;
+            foreach (FurnitureData data in source)
+                if (data != null && !string.IsNullOrEmpty(data.Id) && ids.Add(data.Id))
+                    result.Add(data);
+        }
+
+        if (catalog != null) AddRange(catalog.Items);
+        AddRange(furnitureList);
+        return result.ToArray();
+    }
+
+    // 상점 구매 기록(furniture_data.json)을 그대로 읽는다. 파일이 없으면 아직 산 가구가 없는 것.
+    // (파일은 상점에서 처음 구매할 때 FurnitureInventory가 만든다)
     private void ReadOwnFurnitureJson()
     {
         string path = Path.Combine(Application.persistentDataPath, OwnFileName);
+        ownFurnitures = null;
 
-        if (File.Exists(path))
-            ownFurnitures = JsonConvert.DeserializeObject<OwnFurnitures>(File.ReadAllText(path));
-        else
-            CreateDefaultFurnitureJson(path);
+        try
+        {
+            if (File.Exists(path))
+                ownFurnitures = JsonConvert.DeserializeObject<OwnFurnitures>(File.ReadAllText(path));
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning($"[FurnitureEditController] {OwnFileName}을(를) 읽지 못했습니다: {e.Message}", this);
+        }
 
         if (ownFurnitures == null) ownFurnitures = new OwnFurnitures();
         if (ownFurnitures.furnitures == null) ownFurnitures.furnitures = new List<OwnFurniture>();
+
+        foreach (OwnFurniture owned in ownFurnitures.furnitures)
+        {
+            if (owned != null && owned.count > 0 && FindFurnitureData(owned.id) == null)
+                Debug.LogWarning($"[FurnitureEditController] 보유 중인 가구 '{owned.id}'이(가) FurnitureCatalog에 없어 목록에 표시되지 않습니다.", this);
+        }
     }
 
-    // furniture_data.json이 없을 때: furnitureList 앞쪽 가구 5개를 1개씩 소지한 상태로 만든다.
-    private void CreateDefaultFurnitureJson(string path)
+    // 상점에서 가구를 사면 호출: 보유 수량을 다시 읽고 버튼 목록을 새로 만든다.
+    private void OnFurnitureInventoryChanged()
     {
-        const int defaultFurnitureCount = 5;
-
-        ownFurnitures = new OwnFurnitures { furnitures = new List<OwnFurniture>() };
-        if (furnitureList != null)
-        {
-            foreach (FurnitureData data in furnitureList)
-            {
-                if (ownFurnitures.furnitures.Count >= defaultFurnitureCount) break;
-                if (data != null) ownFurnitures.furnitures.Add(new OwnFurniture { id = data.Id, count = 1 });
-            }
-        }
-
-        File.WriteAllText(path, JsonConvert.SerializeObject(ownFurnitures, Formatting.Indented));
-
-        string placedPath = Path.Combine(Application.persistentDataPath, PlacedFileName);
-        if (File.Exists(placedPath)) File.Delete(placedPath);
-
-        Debug.Log($"가구 JSON 파일이 없어 새로 생성했습니다: {path}");
+        ReadOwnFurnitureJson();
+        CreateFurnitureButtons();
     }
 
     private FurnitureData FindFurnitureData(string id)
@@ -643,12 +707,25 @@ public class FurnitureEditController : MonoBehaviour
         PlacedFurnitureSave save = JsonConvert.DeserializeObject<PlacedFurnitureSave>(File.ReadAllText(path));
         if (save?.items == null) return;
 
+        // 보유 수량보다 많이 저장돼 있는 배치(예전 테스트 데이터 등)는 복원하지 않는다.
+        Dictionary<string, int> restored = new Dictionary<string, int>();
+        bool trimmed = false;
+
         foreach (PlacedFurnitureEntry entry in save.items)
         {
             if (entry == null) continue;
             FurnitureData data = FindFurnitureData(entry.id);
-            if (data != null) grid.PlaceFurniture(data, new Vector2Int(entry.x, entry.y), entry.rotation);
+            if (data == null) { trimmed = true; continue; }
+
+            restored.TryGetValue(data.Id, out int count);
+            if (count >= GetOwnedCount(data)) { trimmed = true; continue; }
+
+            if (grid.PlaceFurniture(data, new Vector2Int(entry.x, entry.y), entry.rotation) != null)
+                restored[data.Id] = count + 1;
         }
+
+        // 빠진 항목이 있으면 실제 배치 상태로 파일을 맞춰 둔다.
+        if (trimmed) SavePlacedFurnitureJson();
 
         RefreshFurnitureButtons();
     }
