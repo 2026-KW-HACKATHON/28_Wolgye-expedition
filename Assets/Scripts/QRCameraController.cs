@@ -143,35 +143,54 @@ public class QRCameraController : MonoBehaviour
 
 
         // =========================
-        // 8. 화면 비율 맞추기
+        // 8. 카메라 전체 화면 표시
         // =========================
-        AspectRatioFitter aspectFitter = cameraPreview.GetComponent<AspectRatioFitter>();
 
-        if (aspectFitter == null)
+        AspectRatioFitter aspectFitter =
+            cameraPreview.GetComponent<AspectRatioFitter>();
+
+        if (aspectFitter != null)
         {
-            aspectFitter = cameraPreview.gameObject.AddComponent<AspectRatioFitter>();
+            aspectFitter.enabled = false;
         }
 
-        // 화면에 보이는 모양은 항상 정사각형
-        aspectFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-        aspectFitter.aspectRatio = 1f;
+        Canvas.ForceUpdateCanvases();
 
-        // 영상 중 가운데 정사각형 부분만 UV로 잘라서 표시
-        float texW = webCamTexture.width;
-        float texH = webCamTexture.height;
+        RectTransform rt = cameraPreview.rectTransform;
+        RectTransform parent = rt.parent as RectTransform;
+
+        rt.anchorMin = new Vector2(0.5f, 0.5f);
+        rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = Vector2.zero;
+
+        // 카메라 회전 여부 확인
+        bool rotated = webCamTexture.videoRotationAngle % 180 != 0;
+
+        float targetW = rotated
+            ? parent.rect.height : parent.rect.width;
+
+        float targetH = rotated
+            ? parent.rect.width : parent.rect.height;
+
+        rt.sizeDelta = new Vector2(targetW, targetH);
+
+        // 영상 비율 유지 및 화면 꽉 채우기
+        float texRatio =
+            (float)webCamTexture.width / webCamTexture.height;
+
+        float targetRatio = targetW / targetH;
 
         Rect uv = new Rect(0f, 0f, 1f, 1f);
 
-        if (texW > texH)
+        if (texRatio > targetRatio)
         {
-            // 가로가 더 긴 영상: 좌우를 잘라냄
-            float w = texH / texW;
+            float w = targetRatio / texRatio;
             uv = new Rect((1f - w) * 0.5f, 0f, w, 1f);
         }
-        else if (texH > texW)
+        else
         {
-            // 세로가 더 긴 영상: 위아래를 잘라냄
-            float h = texW / texH;
+            float h = texRatio / targetRatio;
             uv = new Rect(0f, (1f - h) * 0.5f, 1f, h);
         }
 
