@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public enum ShopSubType { Furniture, Prop, Wallpaper, Floor }
+public enum ShopSubType { Furniture, Prop, Wallpaper, Floor, Hat, SkinColor }   // ★ Hat, SkinColor 추가
 
 public class ShopManager : MonoBehaviour
 {
@@ -14,9 +14,9 @@ public class ShopManager : MonoBehaviour
         public Toggle toggle;
 
         [Header("선택 표시")]
-        public Image backgroundImage;      // 탭 배경 Image
-        public Sprite selectedSprite;      // 선택됐을 때
-        public Sprite normalSprite;        // 선택 안 됐을 때
+        public Image backgroundImage;
+        public Sprite selectedSprite;
+        public Sprite normalSprite;
     }
 
     [System.Serializable]
@@ -26,17 +26,25 @@ public class ShopManager : MonoBehaviour
         public Toggle toggle;
 
         [Header("선택 표시")]
-        public Image backgroundImage;      // 서브탭 배경 Image
-        public Sprite selectedSprite;      // 선택됐을 때
-        public Sprite normalSprite;        // 선택 안 됐을 때
+        public Image backgroundImage;
+        public Sprite selectedSprite;
+        public Sprite normalSprite;
+    }
+
+    // ★ 추가: 큰 탭 하나에 딸린 서브탭 묶음
+    [System.Serializable]
+    public class SubTabGroup
+    {
+        public ShopCategory category;       // 어느 큰 탭의 서브탭인지
+        public GameObject root;             // 서브탭들의 부모 오브젝트
+        public List<SubTabEntry> entries;   // 서브탭 항목들
     }
 
     [Header("탭")]
     [SerializeField] private List<TabEntry> tabs;
 
-    [Header("가구 서브탭")]
-    [SerializeField] private GameObject subTabRoot;
-    [SerializeField] private List<SubTabEntry> subTabs;
+    [Header("서브탭 (큰 탭마다 하나씩)")]
+    [SerializeField] private List<SubTabGroup> subTabGroups;
 
     [Header("목록")]
     [SerializeField] private Transform contentRoot;
@@ -44,7 +52,7 @@ public class ShopManager : MonoBehaviour
 
     [Header("목록 여백")]
     [SerializeField] private int paddingTopNormal = 20;      // 서브탭 없는 탭
-    [SerializeField] private int paddingTopWithSubTab = 80;  // 가구 탭 (서브탭 높이 + 여유)
+    [SerializeField] private int paddingTopWithSubTab = 80;  // 서브탭 있는 탭
 
     [Header("구매")]
     [SerializeField] private PurchasePopup purchasePopup;
@@ -66,24 +74,28 @@ public class ShopManager : MonoBehaviour
                 RefreshTabVisual(captured, isOn);
                 if (isOn)
                 {
-                    // 큰 탭을 바꾸면 서브탭은 "가구"로 초기화
-                    currentSubType = ShopSubType.Furniture;
+                    // 큰 탭을 바꾸면 서브탭은 그 탭의 첫 항목으로 초기화
+                    currentSubType = GetDefaultSubType(captured.category);
                     RefreshSubTabVisual();
                     ShowCategory(captured.category);
                 }
             });
         }
 
-        foreach (var sub in subTabs)
+        foreach (var group in subTabGroups)
         {
-            var captured = sub;
-            captured.toggle.onValueChanged.AddListener(isOn =>
+            var capturedGroup = group;
+            foreach (var sub in group.entries)
             {
-                if (!isOn) return;
-                currentSubType = captured.subType;
-                RefreshSubTabVisual();
-                ShowCategory(ShopCategory.Furniture);
-            });
+                var captured = sub;
+                captured.toggle.onValueChanged.AddListener(isOn =>
+                {
+                    if (!isOn) return;
+                    currentSubType = captured.subType;
+                    RefreshSubTabVisual();
+                    ShowCategory(capturedGroup.category);
+                });
+            }
         }
     }
 
@@ -95,7 +107,7 @@ public class ShopManager : MonoBehaviour
     /// <summary>탭 선택 상태와 목록을 강제로 맞춘다.</summary>
     private void SelectCategory(ShopCategory category)
     {
-        currentSubType = ShopSubType.Furniture;
+        currentSubType = GetDefaultSubType(category);
         RefreshSubTabVisual();
 
         foreach (var tab in tabs)
@@ -116,13 +128,33 @@ public class ShopManager : MonoBehaviour
 
     private void RefreshSubTabVisual()
     {
-        foreach (var sub in subTabs)
+        foreach (var group in subTabGroups)
         {
-            bool isOn = sub.subType == currentSubType;
-            sub.toggle.SetIsOnWithoutNotify(isOn);
+            foreach (var sub in group.entries)
+            {
+                bool isOn = sub.subType == currentSubType;
+                sub.toggle.SetIsOnWithoutNotify(isOn);
 
-            if (sub.backgroundImage != null)
-                sub.backgroundImage.sprite = isOn ? sub.selectedSprite : sub.normalSprite;
+                if (sub.backgroundImage != null)
+                    sub.backgroundImage.sprite = isOn ? sub.selectedSprite : sub.normalSprite;
+            }
+        }
+    }
+
+    private bool HasSubTabs(ShopCategory category)
+    {
+        foreach (var group in subTabGroups)
+            if (group.category == category) return true;
+        return false;
+    }
+
+    // 큰 탭별 기본 서브탭
+    private static ShopSubType GetDefaultSubType(ShopCategory category)
+    {
+        switch (category)
+        {
+            case ShopCategory.Character: return ShopSubType.Hat;
+            default: return ShopSubType.Furniture;
         }
     }
 
@@ -130,14 +162,17 @@ public class ShopManager : MonoBehaviour
     {
         currentCategory = category;
 
-        // 가구 탭일 때만 서브탭 표시
-        if (subTabRoot != null) subTabRoot.SetActive(category == ShopCategory.Furniture);
+        // 해당 큰 탭의 서브탭만 표시
+        foreach (var group in subTabGroups)
+            if (group.root != null) group.root.SetActive(group.category == category);
 
-        // 가구 탭만 목록을 서브탭 아래로 내림
+        bool hasSubTabs = HasSubTabs(category);
+
+        // 서브탭이 있는 탭만 목록을 아래로 내림
         var grid = contentRoot.GetComponent<GridLayoutGroup>();
         if (grid != null)
         {
-            grid.padding.top = category == ShopCategory.Furniture ? paddingTopWithSubTab : paddingTopNormal;
+            grid.padding.top = hasSubTabs ? paddingTopWithSubTab : paddingTopNormal;
             LayoutRebuilder.MarkLayoutForRebuild((RectTransform)contentRoot);
         }
 
@@ -147,8 +182,8 @@ public class ShopManager : MonoBehaviour
         {
             if (item == null || item.Category != category) continue;
 
-            // 가구 탭이면 선택한 서브탭 종류만 표시
-            if (category == ShopCategory.Furniture && GetSubType(item) != currentSubType) continue;
+            // 서브탭이 있는 탭이면 선택한 서브탭 종류만 표시
+            if (hasSubTabs && GetSubType(item) != currentSubType) continue;
 
             bool locked = false;
             bool owned = false;
@@ -221,9 +256,9 @@ public class ShopManager : MonoBehaviour
         {
             case ShopCategory.Furniture:
                 if (item is SurfaceShopItem s)
-                    SurfaceInventory.Add(s.OwnedKey);     // 벽지/바닥: 1회성 보유
+                    SurfaceInventory.Add(s.OwnedKey);
                 else
-                    FurnitureInventory.Add(item.Id, 1);   // 가구/소품: 수량 +1
+                    FurnitureInventory.Add(item.Id, 1);
                 break;
 
             case ShopCategory.Character:
@@ -246,6 +281,10 @@ public class ShopManager : MonoBehaviour
 
         if (item is FurnitureData f && f.Kind == FurnitureKind.Prop)
             return ShopSubType.Prop;
+
+        // ★ 추가: 캐릭터 장비는 모자 / 피부색으로 분류
+        if (item is EquipmentData e)
+            return e.equipmentType == EquipmentType.SkinColor ? ShopSubType.SkinColor : ShopSubType.Hat;
 
         return ShopSubType.Furniture;
     }
