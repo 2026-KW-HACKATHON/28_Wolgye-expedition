@@ -15,6 +15,6 @@ MonoBehaviour:
   id: BlackFloor
   displayName: "\uAC80\uC740\uC0C9\uBC14\uB2E5"
   icon: {fileID: 0}
-  price: 0
+  price: 600
   surface: {fileID: 11400000, guid: 2773255293d7c6d41bbde9264bc85152, type: 2}
   slot: 1

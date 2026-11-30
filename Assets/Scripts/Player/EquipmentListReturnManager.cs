@@ -74,8 +74,7 @@ public class EquipmentListReturnManager : MonoBehaviour
             if (equipment.equipmentType != currentType)
                 continue;
 
-            if (equipment.equipmentType == EquipmentType.Hat &&
-                !CharacterInventory.Has(equipment.Id))
+            if (!CharacterInventory.Has(equipment.Id))
                 continue;
 
             AddEquipmentList(equipment);
