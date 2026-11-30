@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c30e26d8bc54bcf93fc264fd53ac0bd, type: 3}
+  m_Name: FurnitureCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureCatalog
+  items:
+  - {fileID: 11400000, guid: f55fb77ff825674498bbad382191a5be, type: 2}
+  - {fileID: 11400000, guid: 8a4ce5340ea4e524cada9ca9ab9a03e3, type: 2}
+  - {fileID: 11400000, guid: c62fa23d3aaddf4489098e3a816eb0ab, type: 2}
+  - {fileID: 11400000, guid: fcb4868ddd634634ba464e7be49e216d, type: 2}
+  - {fileID: 11400000, guid: c964d4f2e60ceaf40b1fdb64b8afa8e6, type: 2}
+  - {fileID: 11400000, guid: 5f352ad48861d71479ee7b33f091a477, type: 2}
+  - {fileID: 11400000, guid: c7817ccad5e727e46bf2d58da25d02d4, type: 2}
+  - {fileID: 11400000, guid: d8ffd27e3498a6c4d93318ebfae59440, type: 2}
+  - {fileID: 11400000, guid: da5751ea82faace42b559ec360df4c93, type: 2}
+  - {fileID: 11400000, guid: 2c50bd41d04e52e4da7a48fbdcd23024, type: 2}
+  - {fileID: 11400000, guid: d0943325d674890468bb58e96e319b4c, type: 2}
+  - {fileID: 11400000, guid: 1519ac5e8ea69ae4586c14a685203184, type: 2}
+  - {fileID: 11400000, guid: bd8207a3ec18fee40a7cfc4e8556ed84, type: 2}
+  - {fileID: 11400000, guid: 868c9c377656c0f46b12cdc6ebb6fa3f, type: 2}
+  - {fileID: 11400000, guid: 3a1061c2c45fd254aaa10cc1bbc3ba20, type: 2}
