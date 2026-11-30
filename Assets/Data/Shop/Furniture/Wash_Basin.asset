@@ -15,5 +15,7 @@ MonoBehaviour:
   id: Wash_Basin
   displayName: "\uC138\uBA74\uB300"
   icon: {fileID: 21300000, guid: d3240c52888d219498528bd6d4abf5ad, type: 3}
+  price: 700
   prefab: {fileID: 7117874928971505108, guid: 5619746de633811418368b9fd3e9dfaa, type: 3}
   size: {x: 1, y: 1}
+  kind: 0

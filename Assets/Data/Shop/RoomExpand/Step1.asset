@@ -15,5 +15,6 @@ MonoBehaviour:
   id: Step1
   displayName: "1\uB2E8\uACC4"
   icon: {fileID: 21300000, guid: 3922c692d1262d848b505bf767df1a1b, type: 3}
-  price: 0
+  price: 300
   step: 1
+  maxDalsu: 4

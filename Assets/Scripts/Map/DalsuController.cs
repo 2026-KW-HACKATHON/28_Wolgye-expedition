@@ -50,6 +50,13 @@ public class DalsuController : MonoBehaviour
             return;
         }
 
+        if (!_spawner.CanCatchMore())
+        {
+            _spawner.ShowRoomFullNotice();
+            return;
+        }
+        
+
         Debug.Log(
             $"[DalsuController] 달수 잡기 성공: {gameObject.name}"
         );
