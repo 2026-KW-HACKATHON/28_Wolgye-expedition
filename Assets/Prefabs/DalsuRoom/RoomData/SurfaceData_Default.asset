@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c6d6071e7e6daf4daff17f627ad6f58, type: 3}
+  m_Name: SurfaceData_Default
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceData
+  id: SurfaceDataDefault
+  wallName: Default Wall
+  floorName: Default Floor
+  wallThumbnail: {fileID: 21300000, guid: f8319c84d57b17c4e803f5145f9d87bb, type: 3}
+  floorThumbnail: {fileID: 21300000, guid: 78b88778006eaa7499252359344223c4, type: 3}
+  material: {fileID: 2100000, guid: 048c44cfeee88c845b9d14a5fe906354, type: 2}

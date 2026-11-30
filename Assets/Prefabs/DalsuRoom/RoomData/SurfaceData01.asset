@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c6d6071e7e6daf4daff17f627ad6f58, type: 3}
   m_Name: SurfaceData01
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceData
+  id: SurfaceData01
   wallName: Blue Wall
-  floorName: Orange Floor
-  wallThumbnail: {fileID: 0}
-  floorThumbnail: {fileID: 0}
+  floorName: Brown Wood Floor
+  wallThumbnail: {fileID: 21300000, guid: 45043e5a43ab563469911799294b3f49, type: 3}
+  floorThumbnail: {fileID: 21300000, guid: 5ffc14a592b466c408dcc2c8928b953c, type: 3}
   material: {fileID: 2100000, guid: 81888ac669cd2094aba3d27dc6321ec0, type: 2}
