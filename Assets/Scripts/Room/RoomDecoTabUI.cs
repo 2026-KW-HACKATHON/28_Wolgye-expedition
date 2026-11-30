@@ -72,10 +72,11 @@ public class RoomDecoTabUI : MonoBehaviour
     private RectTransform originalContent;
     private DecoTab currentTab;
 
+    private bool contentsPrepared;
+
     private void Awake()
     {
-        if (scrollRect != null) originalContent = scrollRect.content;
-        PrepareContents();
+        EnsureContentsPrepared();
 
         // ★ 추가: 구매하면 바로 목록 갱신
         SurfaceInventory.InventoryChanged += RebuildOptionButtons;
@@ -157,6 +158,26 @@ public class RoomDecoTabUI : MonoBehaviour
         foreach (TabEntry entry in tabs)
             if (entry.tab == tab) return entry;
         return null;
+    }
+
+    /// <summary>
+    /// 해당 탭의 버튼 목록 부모(Content)를 돌려준다.
+    /// 꾸미기 화면이 아직 한 번도 열리지 않아 Awake 전이어도 호출할 수 있다.
+    /// (FurnitureEditController가 소품 버튼을 소품 탭에 만들 때 사용)
+    /// </summary>
+    public RectTransform GetContent(DecoTab tab)
+    {
+        EnsureContentsPrepared();
+        return FindEntry(tab)?.content;
+    }
+
+    private void EnsureContentsPrepared()
+    {
+        if (contentsPrepared) return;
+        contentsPrepared = true;
+
+        if (scrollRect != null) originalContent = scrollRect.content;
+        PrepareContents();
     }
 
     // 탭마다 Content를 준비한다. 비어 있는 탭은 원래 Content를 본떠 새로 만든다.
