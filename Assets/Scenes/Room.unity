@@ -996,6 +996,8 @@ MonoBehaviour:
   optionButtonPrefab: {fileID: 6809300539901537627, guid: e20758f053af00944baff318b6de713a, type: 3}
   selectedColor: {r: 1, g: 0.85, b: 0.45, a: 1}
   surfaceShopItems:
+  - {fileID: 11400000, guid: 02ab5bba3bf649b991ef0508091bbfc9, type: 2}
+  - {fileID: 11400000, guid: 0a6ff2c37fb34c7295a32aa03bb9e0a1, type: 2}
   - {fileID: 11400000, guid: 171c96a28b385cb4a94924fbab076b9a, type: 2}
   - {fileID: 11400000, guid: 939cd0bc82efbab4e92342330c328b5a, type: 2}
   - {fileID: 11400000, guid: 14b6397d29ddcb04d8ffcd5b1490d172, type: 2}
@@ -11857,11 +11859,15 @@ MonoBehaviour:
   floorPartNames:
   - Floor
   options:
+  - {fileID: 11400000, guid: 424aafdf7e93dee43a26e7a343c682e7, type: 2}
   - {fileID: 11400000, guid: bc8d1ef058af04243baf9f9394bca51c, type: 2}
   - {fileID: 11400000, guid: 2773255293d7c6d41bbde9264bc85152, type: 2}
   - {fileID: 11400000, guid: 24b1fb644803fe84085bbed65ff81eb1, type: 2}
-  defaultWall: {fileID: 11400000, guid: bc8d1ef058af04243baf9f9394bca51c, type: 2}
-  defaultFloor: {fileID: 11400000, guid: bc8d1ef058af04243baf9f9394bca51c, type: 2}
+  - {fileID: 11400000, guid: 75435ebffd8913c40930600c0e342d4b, type: 2}
+  - {fileID: 11400000, guid: b20b9c4b8e252d043ad8842e625633b6, type: 2}
+  - {fileID: 11400000, guid: 8818d01ffa196dc42842d9922ffbfac8, type: 2}
+  defaultWall: {fileID: 11400000, guid: 424aafdf7e93dee43a26e7a343c682e7, type: 2}
+  defaultFloor: {fileID: 11400000, guid: 424aafdf7e93dee43a26e7a343c682e7, type: 2}
 --- !u!4 &2085704759 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c148e15f463fbf40bc7c481453d1420, type: 3}

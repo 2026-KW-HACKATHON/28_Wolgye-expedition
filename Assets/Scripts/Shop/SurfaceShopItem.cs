@@ -12,7 +12,7 @@ public class SurfaceShopItem : ShopItemBase
     public SurfaceSlot Slot => slot;
 
     // 보유 저장용 키: 같은 SO라도 벽/바닥을 따로 구분
-    public string OwnedKey => $"{surface.Id}_{slot}";
+    public string OwnedKey => SurfaceInventory.MakeKey(surface, slot);
 
     // 상점 카테고리는 가구 탭 하위 분류로 쓴다 (아래 참고)
     public override ShopCategory Category => ShopCategory.Furniture;
