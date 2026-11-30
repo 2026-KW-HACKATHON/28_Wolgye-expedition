@@ -161,7 +161,11 @@ public class RoomSurfaceManager : MonoBehaviour
 
     private void RestoreSlot(SurfaceSlot slot, string savedId, SurfaceOption fallback, List<Renderer> renderers)
     {
-        SurfaceOption option = FindOption(savedId) ?? fallback;
+        // 저장된 선택이 더 이상 보유 중이 아니면(데이터 초기화 등) 기본값으로 되돌린다.
+        SurfaceOption saved = FindOption(savedId);
+        if (saved != null && !SurfaceInventory.Has(saved, slot)) saved = null;
+
+        SurfaceOption option = saved ?? fallback;
 
         if (option != null)
         {
