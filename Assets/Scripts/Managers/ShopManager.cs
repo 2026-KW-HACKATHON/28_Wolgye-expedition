@@ -241,7 +241,7 @@ public class ShopManager : MonoBehaviour
         if (!CurrencyManager.CanAfford(item.Price))
         {
             int shortage = item.Price - CurrencyManager.Balance;
-            purchasePopup.OpenNotice($"코인이 부족합니다.\n({shortage:N0} 코인 더 필요해요)");
+            purchasePopup.OpenNotice($"코인이 부족합니다.");
             return;
         }
 

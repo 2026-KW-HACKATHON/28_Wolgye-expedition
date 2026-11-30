@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skincolor_001
   displayName: "\uB178\uB780\uC0C9"
   icon: {fileID: 21300000, guid: 154e84ea24b4937429fda9054caa31bd, type: 3}
-  price: 1000
+  price: 0
   equipmentType: 1
   prefab: {fileID: 0}
   localPosition: {x: 0, y: 0, z: 0}
