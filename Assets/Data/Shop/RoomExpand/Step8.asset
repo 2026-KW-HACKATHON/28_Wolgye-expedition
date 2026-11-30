@@ -17,3 +17,4 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 0fcceb52c08e0bd44be01ff826a8e00f, type: 3}
   price: 0
   step: 8
+  maxDalsu: 40

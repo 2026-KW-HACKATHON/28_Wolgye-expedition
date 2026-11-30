@@ -266,7 +266,8 @@ public class ShopManager : MonoBehaviour
                 break;
 
             case ShopCategory.RoomExpand:
-                RoomCapacity.SetLevel(((RoomExpandData)item).Step);
+                var expand = (RoomExpandData)item;
+                RoomCapacity.SetLevel(expand.Step, expand.MaxDalsu);
                 ShowCategory(ShopCategory.RoomExpand);
                 break;
         }
