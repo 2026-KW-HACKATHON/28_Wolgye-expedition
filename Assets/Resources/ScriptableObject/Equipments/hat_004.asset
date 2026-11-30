@@ -15,7 +15,7 @@ MonoBehaviour:
   id: hat_004
   displayName: "\uC655\uAD00"
   icon: {fileID: 21300000, guid: 8183779d44413bb41aaaa34a654924a4, type: 3}
-  price: 0
+  price: 2000
   equipmentType: 0
   prefab: {fileID: 6602364938518214759, guid: 5487a3297fce8e54b8554007d1bc6c56, type: 3}
   localPosition: {x: 0, y: -0.05, z: 0}

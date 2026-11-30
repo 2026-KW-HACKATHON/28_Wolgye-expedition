@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0adff4e00280ae5448144e7a107dc659, type: 3}
+  m_Name: skincolor_003
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentData
+  id: skincolor_003
+  displayName: "\uBBFC\uD2B8\uC0C9"
+  icon: {fileID: 21300000, guid: fa100584b7de76c46997cf671fb6c1dc, type: 3}
+  price: 1000
+  equipmentType: 1
+  prefab: {fileID: 0}
+  localPosition: {x: 0, y: 0, z: 0}
+  localRotation: {x: -90, y: 0, z: 0}
+  localScale: {x: 0.2, y: 0.2, z: 0.2}
+  skinColor: {r: 0.62352943, g: 1, b: 0.9993432, a: 1}
