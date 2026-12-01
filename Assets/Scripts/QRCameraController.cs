@@ -11,8 +11,6 @@ public class QRCameraController : MonoBehaviour
 {
     public RawImage cameraPreview;
 
-    public StampManager stampManager;
-
     [Header("Scan Settings")]
     [Tooltip("스캔 간격(초)")]
     public float scanInterval = 0.3f;
@@ -279,10 +277,6 @@ public class QRCameraController : MonoBehaviour
 
         // 씬 이동 후에도 유지되는 static 값에 저장
         DalsuSceneContext.SelectedDalsuId = dalsuId;
-        DalsuSceneContext.ShowStampOnMap = true; 
-
-        if (stampManager != null)
-            stampManager.AddStamp();
 
         StartCoroutine(LoadARScene());
     }
