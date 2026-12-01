@@ -11,7 +11,7 @@ public static class SurfaceInventory
     /// 처음부터 보유하는 기본 벽지/바닥의 SurfaceOption id (SurfaceData_Default 에셋의 id 값).
     /// 이 옵션의 벽지·바닥은 구매 기록과 상관없이 항상 보유한 것으로 취급한다.
     /// </summary>
-    public const string DefaultSurfaceId = "SurfaceDataDefault";
+    public const string DefaultSurfaceId = "SurfaceData_Default";
 
     public static event Action InventoryChanged;
 

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceShopItem
   id: DefaultWall
   displayName: "\uAE30\uBCF8 \uBCBD\uC9C0"
-  icon: {fileID: 21300000, guid: f8319c84d57b17c4e803f5145f9d87bb, type: 3}
+  icon: {fileID: 21300000, guid: 628e9d0f9a678f246848f2d5216820bc, type: 3}
   price: 0
-  surface: {fileID: 11400000, guid: 424aafdf7e93dee43a26e7a343c682e7, type: 2}
+  surface: {fileID: 11400000, guid: b6a9533c67c481344a441cd3bd4822e6, type: 2}
   slot: 0
