@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0d21743e046979342a2dd488462e2786, type: 3}
-  m_Name: PinkWall
+  m_Name: YellowWall
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceShopItem
-  id: PinkWall
-  displayName: "\uD551\uD06C\uC0C9\uBCBD\uC9C0"
+  id: YellowWall
+  displayName: "\uB178\uB791\uBCBD\uC9C0"
   icon: {fileID: 0}
   price: 800
-  surface: {fileID: 11400000, guid: 24b1fb644803fe84085bbed65ff81eb1, type: 2}
+  surface: {fileID: 11400000, guid: 75435ebffd8913c40930600c0e342d4b, type: 2}
   slot: 0

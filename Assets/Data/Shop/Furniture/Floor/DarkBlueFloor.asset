@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0d21743e046979342a2dd488462e2786, type: 3}
-  m_Name: PurpleWall
+  m_Name: DarkBlueFloor
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceShopItem
-  id: PurpleWall
-  displayName: "\uBCF4\uB77C\uC0C9\uBCBD\uC9C0"
+  id: DarkBlueFloor
+  displayName: "\uD30C\uB780\uBC14\uB2E5"
   icon: {fileID: 0}
-  price: 800
-  surface: {fileID: 11400000, guid: 2773255293d7c6d41bbde9264bc85152, type: 2}
-  slot: 0
+  price: 600
+  surface: {fileID: 11400000, guid: cc37d1e7e09c57141a218acd9f858c71, type: 2}
+  slot: 1
