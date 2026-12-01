@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BlueWall
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceShopItem
   id: BlueWall
-  displayName: "\uD30C\uB780\uBCBD\uC9C0"
+  displayName: "\uD558\uB298\uC0C9\uBCBD\uC9C0"
   icon: {fileID: 0}
   price: 800
   surface: {fileID: 11400000, guid: bc8d1ef058af04243baf9f9394bca51c, type: 2}

@@ -22,8 +22,8 @@ public abstract class ShopItemBase : ScriptableObject
     [SerializeField, Min(0)] private int price;
 
     public string Id => id;
-    public string DisplayName => displayName;
-    public Sprite Icon => icon;
+    public virtual string DisplayName => displayName;   // ★ virtual 추가
+    public virtual Sprite Icon => icon;                 // ★ virtual 추가
     public int Price => price;
 
     public abstract ShopCategory Category { get; }
