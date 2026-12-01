@@ -15,6 +15,6 @@ MonoBehaviour:
   id: PinkWall
   displayName: "\uD551\uD06C\uC0C9\uBCBD\uC9C0"
   icon: {fileID: 0}
-  price: 0
+  price: 800
   surface: {fileID: 11400000, guid: 24b1fb644803fe84085bbed65ff81eb1, type: 2}
   slot: 0

@@ -15,5 +15,7 @@ MonoBehaviour:
   id: Fridge
   displayName: "\uB0C9\uC7A5\uACE0"
   icon: {fileID: 21300000, guid: 25c5d842b5e6a164596fab2b62ea1b26, type: 3}
+  price: 2000
   prefab: {fileID: 7146638228473226153, guid: 6cab6b327a915814e926236557eefa0b, type: 3}
   size: {x: 1, y: 1}
+  kind: 0

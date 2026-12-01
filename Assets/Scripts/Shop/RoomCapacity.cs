@@ -5,7 +5,8 @@ using UnityEngine;
 public static class RoomCapacity
 {
     private const string LevelKey = "Dalsu_RoomExpandLevel";
-    public const int BaseCapacity = 3;   // 기본 수용량 (달수 3마리)
+    private const string MaxKey = "Dalsu_RoomMaxDalsu";
+    public const int BaseCapacity = 3;   // 아무것도 안 샀을 때 기본 수용량
 
     public static event Action<int> CapacityChanged;
 
@@ -16,18 +17,19 @@ public static class RoomCapacity
     public static int ExpandLevel => PlayerPrefs.GetInt(LevelKey, 0);
 
     /// <summary>방에 둘 수 있는 최대 달수 수</summary>
-    public static int MaxDalsu => BaseCapacity + ExpandLevel;
+    public static int MaxDalsu => PlayerPrefs.GetInt(MaxKey, BaseCapacity);
 
-    /// <summary>이미 산 단계인지</summary>
     public static bool IsPurchased(int step) => step <= ExpandLevel;
-
-    /// <summary>지금 살 수 있는 단계인지 (바로 다음 단계만)</summary>
     public static bool IsNextStep(int step) => step == ExpandLevel + 1;
 
-    public static void SetLevel(int step)
+    /// <summary>현재 달수가 더 들어갈 수 있는지</summary>
+    public static bool CanAddDalsu(int currentCount) => currentCount < MaxDalsu;
+
+    public static void SetLevel(int step, int maxDalsu)
     {
         if (step <= ExpandLevel) return;
         PlayerPrefs.SetInt(LevelKey, step);
+        PlayerPrefs.SetInt(MaxKey, maxDalsu);
         PlayerPrefs.Save();
         CapacityChanged?.Invoke(MaxDalsu);
     }

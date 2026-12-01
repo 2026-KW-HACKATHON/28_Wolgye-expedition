@@ -15,5 +15,7 @@ MonoBehaviour:
   id: Toilet
   displayName: "\uBCC0\uAE30"
   icon: {fileID: 21300000, guid: 1fa35281096bc064c93560cd72e37623, type: 3}
+  price: 600
   prefab: {fileID: 4384175351152915335, guid: 919b65677dc805f459dcc901da29589e, type: 3}
   size: {x: 1, y: 1}
+  kind: 0

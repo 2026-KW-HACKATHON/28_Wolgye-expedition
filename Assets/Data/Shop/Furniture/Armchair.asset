@@ -15,5 +15,7 @@ MonoBehaviour:
   id: Armchair
   displayName: "\uC791\uC740 \uC18C\uD30C"
   icon: {fileID: 21300000, guid: 6f7d6240adcad5d48be8d5ede3df5126, type: 3}
+  price: 900
   prefab: {fileID: 2703655168592230398, guid: 77d985f9b08d45e418fefe03d2e00d2a, type: 3}
   size: {x: 1, y: 1}
+  kind: 0

@@ -8,6 +8,7 @@ public static class DalsuSaveManager
 {
     private const string CollectedPrefix = "Dalsu_Collected_";
     private const string CountPrefix = "Dalsu_Count_";
+    private const string TotalKey = "Dalsu_TotalCount";   // ★ 추가
 
     private const string SaveFileName = "data.json";
 
@@ -51,6 +52,12 @@ public static class DalsuSaveManager
             currentCount + 1
         );
 
+        // ★ 추가: 전체 보유 마리 수 +1
+        PlayerPrefs.SetInt(
+            TotalKey,
+            GetTotalOwnedCount() + 1
+        );
+
         PlayerPrefs.Save();
 
 
@@ -64,7 +71,8 @@ public static class DalsuSaveManager
         Debug.Log(
             $"[DalsuSaveManager] " +
             $"{dalsu.dalsuName} 획득! " +
-            $"현재 {currentCount + 1}개 보유"
+            $"현재 {currentCount + 1}개 보유 / " +
+            $"전체 {GetTotalOwnedCount()}마리"
         );
     }
 
@@ -213,6 +221,19 @@ public static class DalsuSaveManager
 
 
     // ==================================================
+    // ★ 추가: 현재 보유 중인 달수 총 마리 수
+    // ==================================================
+
+    public static int GetTotalOwnedCount()
+    {
+        return PlayerPrefs.GetInt(
+            TotalKey,
+            0
+        );
+    }
+
+
+    // ==================================================
     // 현재 보유 여부
     // ==================================================
 
@@ -242,6 +263,12 @@ public static class DalsuSaveManager
         PlayerPrefs.SetInt(
             CountPrefix + dalsu.id,
             count - 1
+        );
+
+        // ★ 추가: 전체 보유 마리 수 -1 (음수 방지)
+        PlayerPrefs.SetInt(
+            TotalKey,
+            Mathf.Max(0, GetTotalOwnedCount() - 1)
         );
 
         PlayerPrefs.Save();
